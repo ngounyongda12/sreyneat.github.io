@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Khmer Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Battambang&family=Noto+Sans+Khmer&display=swap" rel="stylesheet">
+
+    <title>Flower Project Home</title>
+    <style>
+      /* ------------------ GENERAL ------------------ */
+      body {
+        margin: 0;
+        
+        background: #fffaf7;
+          font-family: 'Noto Sans Khmer', 'Battambang', sans-serif;
+      }
+      .home-banner, .about, .contact-location, .thank-you {
+  font-family: 'Noto Sans Khmer', 'Battambang', sans-serif;
+}
+
+      /* ------------------ NAVBAR ------------------ */
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 30px;
+        background: linear-gradient(135deg, #ff9ccf, #ff69b4);
+        color: white;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 6px 20px rgba(255, 105, 180, 0.3);
+        border-bottom-left-radius: 20px;
+        border-bottom-right-radius: 20px;
+      }
+
+      .logo {
+        font-size: 28px;
+        font-weight: bold;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: white;
+        background: rgba(255, 255, 255, 0.2);
+        padding: 10px 20px;
+        border-radius: 30px;
+        font-weight: 500;
+        transition: 0.3s;
+        font-size: 16px;
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
+        background: white;
+        color: #ff1493;
+        font-weight: 600;
+      }
+
+      .search-box input {
+        padding: 8px 18px;
+        border-radius: 25px;
+        border: none;
+        outline: none;
+        width: 220px;
+        transition: 0.3s;
+        font-size: 15px;
+      }
+
+      .search-box input:focus {
+        width: 260px;
+      }
+
+      .menu-btn {
+        display: none;
+        font-size: 28px;
+        background: none;
+        border: none;
+        color: white;
+        cursor: pointer;
+      }
+
+      /* ------------------ HOME BANNER ------------------ */
+      .home-banner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 60px 20px;
+        background: url("flowershop.jpg")
+          center/cover no-repeat;
+        color: white;
+        position: relative;
+      }
+
+      .home-banner::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.25);
+      }
+
+      .home-banner-content {
+        position: relative;
+        z-index: 1;
+        max-width: 800px;
+      }
+
+      .home-banner h1 {
+        font-size: 48px;
+        margin-bottom: 20px;
+        font-weight: bold;
+        text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+      }
+
+      .home-banner p {
+        font-size: 20px;
+        margin-bottom: 30px;
+        text-shadow: 1px 1px 8px rgba(0, 0, 0, 0.4);
+      }
+
+      .home-banner button {
+        padding: 12px 30px;
+        font-size: 18px;
+        border: none;
+        border-radius: 30px;
+        background: linear-gradient(135deg, #ffb3c6, #ff69b4);
+        color: white;
+        cursor: pointer;
+        transition: 0.3s;
+        font-weight: 500;
+      }
+
+      .home-banner button:hover {
+        background: white;
+        color: #ff1493;
+        transform: translateY(-2px);
+      }
+
+      /* ------------------ PRODUCTS ------------------ */
+      .products {
+        padding: 50px 20px;
+        text-align: center;
+        background: #fff0f5;
+      }
+
+      .products h2 {
+        font-size: 36px;
+        margin-bottom: 40px;
+        color: #ff1493;
+      }
+
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 25px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .product-card {
+        background: white;
+        border-radius: 20px;
+        padding: 15px;
+        box-shadow: 0 5px 20px rgba(255, 105, 180, 0.2);
+        transition: 0.3s;
+      }
+
+      .product-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .product-card img {
+        width: 100%;
+        border-radius: 15px;
+        margin-bottom: 15px;
+      }
+
+      .product-card h3 {
+        font-size: 18px;
+        color: #ff1493;
+        margin-bottom: 10px;
+      }
+
+      .product-card p {
+        font-size: 16px;
+        margin-bottom: 15px;
+        color: #333;
+      }
+
+      .product-card button {
+        padding: 10px 20px;
+        font-size: 14px;
+        border: none;
+        border-radius: 25px;
+        background: linear-gradient(135deg, #ffb3c6, #ff69b4);
+        color: white;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .product-card button:hover {
+        background: white;
+        color: #ff1493;
+      }
+      /* ------------------ ABOUT (Fancy Design) ------------------ */
+      @import url("https://fonts.googleapis.com/css2?family=Great+Vibes&family=Roboto:wght@400;500;700&display=swap");
+
+      .about {
+        background: linear-gradient(135deg, #ffe6f0, #fff0f5);
+        padding: 70px 25px;
+        border-radius: 25px;
+        max-width: 950px;
+        margin: 60px auto;
+        box-shadow: 0 15px 40px rgba(255, 105, 180, 0.3);
+        text-align: center;
+        transition: transform 0.3s;
+      }
+
+      .about:hover {
+        transform: translateY(-5px);
+      }
+
+      .about-container {
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        gap: 25px;
+      }
+
+      .about-text h2 {
+          font-family: 'Noto Sans Khmer', 'Battambang', sans-serif;
+        font-size: 42px;
+        color: #ff1493;
+        margin-bottom: 25px;
+        text-shadow: 2px 2px 8px rgba(255, 105, 180, 0.5);
+
+      }
+
+      .about-text p {
+          font-family: 'Noto Sans Khmer', 'Battambang', sans-serif;
+        font-size: 18px;
+        color: #555;
+        line-height: 1.8;
+        margin: 12px 0;
+        transition: color 0.3s;
+      }
+
+      .about-text p:hover {
+        color: #ff1493;
+      }
+
+      .about-text button {
+        margin-top: 20px;
+        padding: 14px 35px;
+        font-size: 18px;
+        font-weight: 600;
+        border: none;
+        border-radius: 35px;
+        background: linear-gradient(135deg, #ffb3c6, #ff69b4);
+        color: white;
+        cursor: pointer;
+        transition: all 0.3s;
+        box-shadow: 0 5px 20px rgba(255, 105, 180, 0.3);
+      }
+
+      .about-text button:hover {
+        background: #ff1493;
+        color: #fff;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(255, 105, 180, 0.5);
+      }
+    
+      /* ------------------ MOBILE RESPONSIVE ------------------ */
+      @media (max-width: 768px) {
+
+
+        .about {
+          padding: 50px 15px;
+        }
+
+        .about-text h2 {
+          font-size: 32px;
+        }
+
+        .about-text p {
+          font-size: 16px;
+        }
+
+        .about-text button {
+          width: 80%;
+          font-size: 16px;
+          padding: 12px 25px;
+        }
+
+        .menu-btn {
+          display: block;
+          z-index: 1100;
+        }
+
+        .nav-links {
+          flex-direction: column;
+          align-items: center;
+          position: absolute;
+          top: 65px;
+          left: 0;
+          right: 0;
+          background: linear-gradient(180deg, #ff9ccf, #ff69b4);
+          border-radius: 0 0 20px 20px;
+          padding: 0;
+          max-height: 0;
+          overflow: hidden;
+          transition: max-height 0.4s ease, padding 0.3s ease;
+          box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .nav-links.show {
+          max-height: 700px;
+          padding: 20px 0;
+        }
+
+        .nav-links a {
+          width: 90%;
+          margin: 10px 0;
+          padding: 14px 0;
+          font-size: 18px;
+          border-radius: 30px;
+          background: rgba(255, 255, 255, 0.25);
+          text-align: center;
+          font-weight: 600;
+          transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+          background: white;
+          color: #ff1493;
+        }
+
+        .search-box {
+          width: 100%;
+          display: flex;
+          justify-content: center;
+          margin-top: 10px;
+        }
+
+        .search-box input {
+          width: 90%;
+          max-width: 300px;
+          padding: 12px 20px;
+          font-size: 16px;
+          border-radius: 30px;
+          border: none;
+          outline: none;
+        }
+
+        .home-banner h1 {
+          font-size: 34px;
+        }
+
+        .home-banner p {
+          font-size: 18px;
+        }
+
+        .home-banner button {
+          font-size: 18px;
+          padding: 12px 30px;
+        }
+
+        .product-card button {
+          width: 90%;
+          font-size: 16px;
+          padding: 12px 0;
+          border-radius: 30px;
+        }
+
+        .about {
+          padding: 40px 15px;
+          max-width: 90%;
+        }
+
+        .about-card img {
+          width: 150px;
+          height: 150px;
+        }
+
+        .about-card h2 {
+          font-size: 22px;
+        }
+
+        .about-card p {
+          font-size: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ------------------ NAVBAR ------------------ -->
+    <header class="navbar">
+      <div class="logo">🌸ស្រីនាថ​88-រចនាផ្កា </div>
+      <button class="menu-btn" onclick="toggleMenu()">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#">Home</a>
+        <a href="#products">Product</a>
+        <a href="#about">About</a>
+        <a href="#contact-location">Contact</a>
+        <a href="#contact-location">Location</a>
+        <div class="search-box">
+          <input type="text" placeholder="Search flowers..." />
+        </div>
+      </div>
+    </header>
+
+    <!-- ------------------ HOME BANNER ------------------ -->
+    <section class="home-banner">
+      <div class="home-banner-content">
+        <h1>Welcome to 🌸ស្រីនាថ​88-រចនាផ្កា</h1>
+        <p>
+ស្វែងរកផ្កា និងភួងដ៏ស្រស់ស្អាតសម្រាប់គ្រប់ឱកាស។ ស្រស់ រស់រវើក និងចែកចាយដោយក្តីស្រលាញ់។
+
+        </p>
+        <button
+          onclick="document.getElementById('products').scrollIntoView({ behavior: 'smooth' })"
+        >
+          រុករកផលិតផល
+        </button>
+      </div>
+    </section>
+
+    <!-- ------------------ PRODUCTS ------------------ -->
+    <section class="products" id="products">
+      <h2>ផលិតផលរបស់យើង</h2>
+      <div class="product-grid">
+        <!-- Product Cards -->
+        <div class="product-card">
+          <img src="flower1.jpg" alt="Rose" />
+          <h3>Red Rose</h3>
+          <p>$10</p>
+          <button onclick="alert('Added Red Rose to Cart')">Add to Cart</button>
+        </div>
+        <div class="product-card">
+          <img src="https://source.unsplash.com/300x300/?tulip" alt="Tulip" />
+          <h3>Tulip</h3>
+          <p>$8</p>
+          <button onclick="alert('Added Tulip to Cart')">Add to Cart</button>
+        </div>
+        <div class="product-card">
+          <img src="https://source.unsplash.com/300x300/?lily" alt="Lily" />
+          <h3>Lily</h3>
+          <p>$12</p>
+          <button onclick="alert('Added Lily to Cart')">Add to Cart</button>
+        </div>
+        <div class="product-card">
+          <img src="https://source.unsplash.com/300x300/?daisy" alt="Daisy" />
+          <h3>Daisy</h3>
+          <p>$7</p>
+          <button onclick="alert('Added Daisy to Cart')">Add to Cart</button>
+        </div>
+        <div class="product-card">
+          <img src="https://source.unsplash.com/300x300/?orchid" alt="Orchid" />
+          <h3>Orchid</h3>
+          <p>$15</p>
+          <button onclick="alert('Added Orchid to Cart')">Add to Cart</button>
+        </div>
+        <div class="product-card">
+          <img
+            src="https://source.unsplash.com/300x300/?sunflower"
+            alt="Sunflower"
+          />
+          <h3>Sunflower</h3>
+          <p>$9</p>
+          <button onclick="alert('Added Sunflower to Cart')">
+            Add to Cart
+          </button>
+        </div>
+        <div class="product-card">
+          <img src="https://source.unsplash.com/300x300/?peony" alt="Peony" />
+          <h3>Peony</h3>
+          <p>$14</p>
+          <button onclick="alert('Added Peony to Cart')">Add to Cart</button>
+        </div>
+        <div class="product-card">
+          <img
+            src="https://source.unsplash.com/300x300/?lavender"
+            alt="Lavender"
+          />
+          <h3>Lavender</h3>
+          <p>$11</p>
+          <button onclick="alert('Added Lavender to Cart')">Add to Cart</button>
+        </div>
+        <div class="product-card">
+          <img
+            src="https://source.unsplash.com/300x300/?carnation"
+            alt="Carnation"
+          />
+          <h3>Carnation</h3>
+          <p>$8</p>
+          <button onclick="alert('Added Carnation to Cart')">
+            Add to Cart
+          </button>
+        </div>
+        <div class="product-card">
+          <img
+            src="https://source.unsplash.com/300x300/?jasmine"
+            alt="Jasmine"
+          />
+          <h3>Jasmine</h3>
+          <p>$10</p>
+          <button onclick="alert('Added Jasmine to Cart')">Add to Cart</button>
+        </div>
+      </div>
+    </section>
+    <!-- ------------------ ABOUT ------------------ -->
+    <section class="about" id="about">
+      <div class="about-container">
+        <div class="about-text">
+          <h2>អំពីគម្រោងផ្កា</h2>
+          <p>
+🌸 គម្រោងផ្កា ផ្តល់ផ្កាស្រស់ និងស្អាតបំផុតដោយផ្ទាល់ដល់មាត់ទ្វាររបស់អ្នក។ ភួងនីមួយៗប្រាប់ពីរឿងស្នេហា មិត្តភាព និងការប្រារព្ធពិធី។
+          </p>
+          <p>
+🌿 បេសកកម្មរបស់យើងគឺនាំមកនូវសុភមង្គល និងពណ៌ដល់គេហដ្ឋានគ្រប់ៗគ្នា ជាមួយនឹងផ្កាដែលរើសដោយដៃដ៏រស់រវើក។ ល្អឥតខ្ចោះសម្រាប់គ្រប់ឱកាស ចាប់ពីថ្ងៃខួបកំណើត រហូតដល់ថ្ងៃខួបកំណើត។
+          </p>
+          <p>
+🌷យើងខ្ញុំមានមោទនភាពចំពោះគុណភាព សោភ័ណ្ឌភាព និងសេវាកម្ម។ សូមឱ្យគម្រោងផ្កាជួយអ្នកបង្កើតពេលវេលាដែលមិនអាចបំភ្លេចបានជាមួយនឹងផ្កា។
+          </p>
+          
+        </div>
+      </div>
+    </section>
+<!-- ------------------ CONTACT + LOCATION ------------------ -->
+<section class="contact-location" id="contact-location">
+ <div class="container">
+    <!-- Contact Info -->
+    <div class="contact-box">
+      <h2>ទាក់ទងមកយើងខ្ញុំ</h2>
+      <p>មានសំណួរឬចង់បញ្ជាទិញផ្កា? ទាក់ទងមកយើងគ្រប់ពេល!</p>
+      <div class="contact-buttons">
+        <!-- Facebook -->
+        <button onclick="window.open('https://www.facebook.com/profile.php?id=61580225593167', '_blank');">
+          Facebook
+        </button>
+        <!-- Telegram -->
+        <button onclick="window.open('https://t.me/kongsreyneat', '_blank');">
+          Telegram
+        </button>
+        <!-- Call -->
+        <button onclick="window.location.href='tel:+855086387361';">
+          Call Us
+        </button>
+      </div>
+
+    <!-- Location -->
+    <div class="location-box">
+      <h2>ទីតាំងរបស់យើង</h2>
+      <button onclick="window.open('https://maps.app.goo.gl/XwFhWyRUyk4SVhsV7','_blank');">
+        🌍 Open in Google Maps
+      </button>
+    </div>
+  </div>
+</section>
+
+<style>
+/* ------------------ CONTACT + LOCATION ------------------ */
+.contact-location {
+  background: linear-gradient(135deg, #ffe6f0, #fff0f5);
+  padding: 60px 25px;
+  border-radius: 25px;
+  max-width: 1100px;
+  margin: 60px auto;
+  box-shadow: 0 15px 40px rgba(255, 105, 180, 0.3);
+}
+
+.contact-location .container {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.contact-box,
+.location-box {
+  flex: 1 1 45%;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.contact-box h2,
+.location-box h2 {
+    font-family: 'Noto Sans Khmer', 'Battambang', sans-serif;
+  font-size: 42px;
+  color: #ff1493;
+  margin-bottom: 15px;
+}
+
+.contact-box p {
+  font-family: 'Noto Sans Khmer', 'Battambang', sans-serif;;
+  font-size: 18px;
+  color: #555;
+  line-height: 1.6;
+}
+
+.contact-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contact-buttons button,
+.location-box button {
+  padding: 18px 30px;
+  font-size: 18px;
+  font-weight: 600;
+  border: none;
+  border-radius: 35px;
+  background: linear-gradient(135deg, #ffb3c6, #ff69b4);
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 5px 20px rgba(255, 105, 180, 0.3);
+}
+
+.contact-buttons button:hover,
+.location-box button:hover {
+  background: #ff1493;
+  color: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(255, 105, 180, 0.5);
+}
+
+/* ------------------ MOBILE ------------------ */
+@media (max-width: 768px) {
+  .contact-location .container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .contact-box,
+  .location-box {
+    flex: 1 1 100%;
+  }
+  .contact-box h2,
+  .location-box h2 {
+    font-size: 32px;
+  }
+  .contact-box p {
+    font-size: 16px;
+  }
+  .contact-buttons {
+    align-items: center;
+  }
+  .contact-buttons button,
+  .location-box button {
+    width: 90%;
+    margin: 0 auto;
+  }
+}
+</style>
+<!-- ------------------ THANK YOU ------------------ -->
+<section class="thank-you" id="thank-you">
+  <div class="thank-you-container">
+    <h2>Thank You!</h2>
+    <p>🌸យើងខ្ញុំសូមកោតសរសើរចំពោះការទស្សនារបស់អ្នក ហើយសង្ឃឹមថាអ្នកនឹងរីករាយជាមួយផ្កាដ៏ស្រស់ស្អាតរបស់យើង។ ត្រលប់មកវិញឆាប់ៗនេះសម្រាប់ភួងដ៏រស់រវើក និងសុភមង្គលផ្កា</p>
+    <button onclick="window.scrollTo({ top: 0, behavior: 'smooth' });">តឡប់ទៅទ័ពរដើម</button>
+  </div>
+</section>
+
+<style>
+/* ------------------ THANK YOU SECTION ------------------ */
+.thank-you {
+  background: linear-gradient(135deg, #ffb3c6, #ff69b4);
+  padding: 60px 25px;
+  border-radius: 25px;
+  max-width: 1100px;
+  margin: 60px auto 80px;
+  box-shadow: 0 15px 40px rgba(255, 105, 180, 0.3);
+  text-align: center;
+  color: white;
+}
+
+.thank-you-container h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 48px;
+  margin-bottom: 25px;
+  text-shadow: 2px 2px 8px rgba(255, 105, 180, 0.5);
+}
+
+.thank-you-container p {
+  font-family: 'Noto Sans Khmer', 'Battambang', sans-serif;
+  font-size: 20px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.thank-you-container button {
+  padding: 18px 35px;
+  font-size: 18px;
+  font-weight: 600;
+  border: none;
+  border-radius: 35px;
+  background: linear-gradient(135deg, #fff0f5, #ffe6f0);
+  color: #ff1493;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 5px 20px rgba(255, 105, 180, 0.3);
+    font-family: 'Noto Sans Khmer', 'Battambang', sans-serif;
+}
+
+.thank-you-container button:hover {
+  background: #ff1493;
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(255, 105, 180, 0.5);
+}
+
+/* ------------------ MOBILE ------------------ */
+@media (max-width: 768px) {
+  .thank-you-container h2 {
+    font-size: 36px;
+  }
+  .thank-you-container p {
+    
+    font-size: 16px;
+  }
+  .thank-you-container button {
+    width: 90%;
+    padding: 15px 25px;
+    font-size: 16px;
+  }
+}
+</style>
+
+
+
+    <!-- ------------------ SCRIPT ------------------ -->
+    <script>
+      function toggleMenu() {
+        document.getElementById("navLinks").classList.toggle("show");
+      }
+
+      // Close menu when a link is clicked (mobile)
+      document.querySelectorAll(".nav-links a").forEach((link) => {
+        link.addEventListener("click", () => {
+          document.getElementById("navLinks").classList.remove("show");
+        });
+      });
+    </script>
+  </body>
+</html>
